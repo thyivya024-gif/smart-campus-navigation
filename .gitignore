@@ -1,0 +1,24 @@
+
+# Environment and secret configuration
+.env
+.env.*
+!.env.example
+
+# Local database configuration
+config/db.php
+
+# Temporary testing files
+test_db.php
+create_admin.php
+
+# Dependencies
+vendor/
+node_modules/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/

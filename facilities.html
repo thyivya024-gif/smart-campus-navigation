@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#701d32">
+  <meta name="description" content="Explore campus facilities, accessibility information and help for the MSU Campus Navigator.">
+  <title>Facilities &amp; Help | MSU Campus Navigator</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/facilities.js" defer></script>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>YOUR GUIDE TO MSU SHAH ALAM</span>
+      <span class="top-strip-right">EXPLORE MORE. GET THERE EASIER.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand brand-dark" href="index.html" aria-label="MSU Campus Navigator home">
+        <img src="https://www.msu.edu.my/files/logo_msu.webp"
+             alt="Management and Science University logo"
+             class="msu-logo">
+        <span class="brand-divider"></span>
+        <span class="brand-name">CAMPUS <strong>NAVIGATOR</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link">Explore Campus</a>
+        <a href="facilities.html" class="nav-link active" aria-current="page">Facilities &amp; Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-space">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CAMPUS INFORMATION</p>
+            <h1>Facilities &amp; Help</h1>
+            <p class="section-description">
+              Explore campus facilities and services to help you plan a more convenient campus visit.
+            </p>
+          </div>
+        </div>
+
+        <section class="member2-panel" aria-labelledby="facilities-heading">
+          <h2 id="facilities-heading">Explore Facilities</h2>
+          <p>Select a category to find relevant campus destinations.</p>
+
+          <div id="facilityCategoryFilters"
+               class="facility-category-filters"
+               role="group"
+               aria-label="Filter facilities by category">
+            <button type="button" class="filter-button active"
+                    data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-button"
+                    data-category="food" aria-pressed="false">Food &amp; Dining</button>
+            <button type="button" class="filter-button"
+                    data-category="shops" aria-pressed="false">Shops &amp; Essentials</button>
+            <button type="button" class="filter-button"
+                    data-category="facilities" aria-pressed="false">Campus Facilities</button>
+            <button type="button" class="filter-button"
+                    data-category="sports" aria-pressed="false">Sports &amp; Fitness</button>
+            <button type="button" class="filter-button"
+                    data-category="parking" aria-pressed="false">Parking</button>
+            <button type="button" class="filter-button"
+                    data-category="student" aria-pressed="false">Student Services</button>
+          </div>
+
+          <p id="facilityResultsMessage" role="status" aria-live="polite">
+            Campus facility information will appear here.
+          </p>
+
+          <div id="facilitiesGrid" class="places-grid">
+            <!-- Facility cards are added by JavaScript. -->
+          </div>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="accessibility-heading">
+          <p class="eyebrow">PLAN YOUR VISIT</p>
+          <h2 id="accessibility-heading">Accessibility Information</h2>
+          <p>Consider the needs of different campus visitors when planning a route.</p>
+
+          <ul>
+            <li>Check whether your chosen building has an accessible entrance.</li>
+            <li>Confirm the availability of lifts and step-free access before your visit.</li>
+            <li>Check the location and availability of designated parking where applicable.</li>
+            <li>Ask the relevant campus office for assistance when accessibility information is unavailable.</li>
+          </ul>
+
+          <p class="member2-note">
+            Accessibility details must be verified with the university. This prototype does not confirm the availability of specific facilities.
+          </p>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="help-heading">
+          <p class="eyebrow">NEED ASSISTANCE?</p>
+          <h2 id="help-heading">Campus Navigation Help</h2>
+          <p>
+            Use the Explore Campus page to select a starting point and destination.
+            The prototype displays simulated route instructions to demonstrate the navigation process.
+          </p>
+          <a href="explore.html" class="button button-burgundy">Explore Campus</a>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="feedback-heading">
+          <p class="eyebrow">SHARE YOUR EXPERIENCE</p>
+          <h2 id="feedback-heading">Feedback Form</h2>
+          <p>Share feedback about the campus navigation website.</p>
+
+          <form id="feedbackForm" aria-describedby="feedbackPrivacyNote">
+            <div class="member2-form-grid">
+              <div>
+                <label for="feedbackName">Name</label>
+                <input type="text" id="feedbackName" name="feedbackName"
+                       placeholder="Enter your name" autocomplete="name" required>
+              </div>
+
+              <div>
+                <label for="feedbackEmail">Email</label>
+                <input type="email" id="feedbackEmail" name="feedbackEmail"
+                       placeholder="Enter your email" autocomplete="email" required>
+              </div>
+            </div>
+
+            <div>
+              <label for="feedbackTopic">Feedback category</label>
+              <select id="feedbackTopic" name="feedbackTopic" required>
+                <option value="">Select a category</option>
+                <option value="navigation">Navigation and routes</option>
+                <option value="facilities">Campus facilities</option>
+                <option value="accessibility">Accessibility information</option>
+                <option value="website">Website usability</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="feedbackMessage">Your feedback</label>
+              <textarea id="feedbackMessage" name="feedbackMessage" rows="5"
+                        placeholder="Write your feedback here..." required></textarea>
+            </div>
+
+            <button type="submit" class="button button-burgundy">Submit Feedback</button>
+
+            <p id="feedbackStatus" role="status" aria-live="polite"></p>
+          </form>
+
+          <p id="feedbackPrivacyNote" class="member2-note">
+            This is a student project prototype. The form is not connected to a university server.
+            Do not submit sensitive personal information.
+          </p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="container" role="status">
+      JavaScript is disabled. Facility filters and feedback form interactions require JavaScript.
+    </div>
+  </noscript>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">CAMPUS <strong>NAVIGATOR</strong></span>
+        <span>Discover your MSU.</span>
+      </div>
+      <p>Smart Campus Navigation System prototype.</p>
+      <span class="footer-location">SHAH ALAM, MALAYSIA</span>
+    </div>
+  </footer>
+</body>
+</html>

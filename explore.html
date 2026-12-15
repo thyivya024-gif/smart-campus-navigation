@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#701d32">
+  <meta name="description" content="Explore MSU Shah Alam campus destinations and simulated navigation routes.">
+  <title>Explore Campus | MSU Campus Navigator</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/explore.js" defer></script>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>YOUR GUIDE TO MSU SHAH ALAM</span>
+      <span class="top-strip-right">EXPLORE MORE. GET THERE EASIER.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand brand-dark" href="index.html" aria-label="MSU Campus Navigator home">
+        <img src="https://www.msu.edu.my/files/logo_msu.webp"
+             alt="Management and Science University logo"
+             class="msu-logo">
+        <span class="brand-divider"></span>
+        <span class="brand-name">CAMPUS <strong>NAVIGATOR</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="explore.html" class="nav-link active" aria-current="page">Explore Campus</a>
+        <a href="facilities.html" class="nav-link">Facilities &amp; Help</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-space">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DISCOVER YOUR CAMPUS</p>
+            <h1>Explore Campus</h1>
+            <p class="section-description">
+              Find campus destinations, choose a starting point and explore a simulated route to your destination.
+            </p>
+          </div>
+        </div>
+
+        <section class="member2-panel" aria-labelledby="search-heading">
+          <h2 id="search-heading">Find a Destination</h2>
+
+          <form id="destinationSearchForm">
+            <label for="destinationSearch">Search by destination name</label>
+            <input type="search" id="destinationSearch" name="destinationSearch"
+                   placeholder="For example, The Hub"
+                   aria-describedby="search-help">
+            <p id="search-help">Enter a destination name or select a category.</p>
+
+            <label for="destinationCategory">Filter by category</label>
+            <select id="destinationCategory" name="destinationCategory">
+              <option value="all">All destinations</option>
+              <option value="food">Food &amp; Dining</option>
+              <option value="shops">Shops &amp; Essentials</option>
+              <option value="facilities">Campus Facilities</option>
+              <option value="sports">Sports &amp; Fitness</option>
+              <option value="parking">Parking</option>
+              <option value="student">Student Services</option>
+            </select>
+
+            <button type="submit" class="button button-burgundy">Search Destinations</button>
+          </form>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="map-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CAMPUS WAYFINDING</p>
+              <h2 id="map-heading">Campus Map</h2>
+              <p class="section-description">Select a destination to explore its location.</p>
+            </div>
+          </div>
+
+          <div id="campusMap" class="campus-map-container"
+               role="region" aria-label="Interactive campus map"
+               tabindex="0">
+            <p>The campus map and destination markers will appear here.</p>
+          </div>
+
+          <p class="member2-note">
+            Prototype notice: map positions and routes are illustrative unless verified against actual campus information.
+          </p>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="destinations-heading">
+          <h2 id="destinations-heading">Campus Destinations</h2>
+          <p id="destinationResultsMessage" role="status" aria-live="polite">
+            Available destinations will appear here.
+          </p>
+          <div id="destinationResults" class="places-grid">
+            <!-- Destination cards are added by JavaScript. -->
+          </div>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="route-heading">
+          <p class="eyebrow">PLAN YOUR JOURNEY</p>
+          <h2 id="route-heading">Route Information</h2>
+
+          <div class="member2-form-grid">
+            <div>
+              <label for="startLocation">Starting point</label>
+              <select id="startLocation" name="startLocation">
+                <option value="">Choose a starting point</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="endLocation">Destination</label>
+              <select id="endLocation" name="endLocation">
+                <option value="">Choose a destination</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="navigation-buttons" aria-label="Route navigation controls">
+            <button type="button" id="startNavigation" class="button button-burgundy">
+              Start Navigation
+            </button>
+            <button type="button" id="previousStep" class="button button-gold">
+              Previous Step
+            </button>
+            <button type="button" id="nextStep" class="button button-gold">
+              Next Step
+            </button>
+            <button type="button" id="endNavigation" class="button button-burgundy">
+              End Navigation
+            </button>
+          </div>
+
+          <div id="routeInfo" class="route-information" role="status" aria-live="polite">
+            <h3>Your Route</h3>
+            <p>Select a starting point and destination to begin.</p>
+          </div>
+
+          <div id="navigationInstructions" role="status" aria-live="polite">
+            <h3>Step-by-Step Instructions</h3>
+            <p>Navigation instructions will appear here.</p>
+          </div>
+        </section>
+
+        <section class="member2-panel" aria-labelledby="facility-help-heading">
+          <h2 id="facility-help-heading">Need Help Finding a Facility?</h2>
+          <p>Explore campus facilities, accessibility information and the feedback form.</p>
+          <a href="facilities.html" class="button button-burgundy">View Facilities &amp; Help</a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="container" role="status">
+      JavaScript is disabled. Destination search, map updates and route controls require JavaScript.
+    </div>
+  </noscript>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">CAMPUS <strong>NAVIGATOR</strong></span>
+        <span>Discover your MSU.</span>
+      </div>
+      <p>Smart Campus Navigation System prototype.</p>
+      <span class="footer-location">SHAH ALAM, MALAYSIA</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,165 @@
+
+/* ==========================================
+   MSU CAMPUS NAVIGATOR
+   SHARED AUTHENTICATION DESIGN
+   ========================================== */
+
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f5f2, #eee5e3);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #30252a;
+}
+
+.auth-page *,
+.auth-page *::before,
+.auth-page *::after {
+    box-sizing: border-box;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 42px 40px;
+    background: #ffffff;
+    border: 1px solid #eee4e5;
+    border-radius: 18px;
+    box-shadow: 0 18px 55px rgba(65, 25, 39, 0.12);
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-brand-name {
+    color: #701d32;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.auth-brand-name strong {
+    color: #a77a35;
+}
+
+.auth-brand-tagline {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #8b7d81;
+}
+
+.register-container h1 {
+    margin: 0 0 9px;
+    color: #701d32;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.register-container > p {
+    color: #81747a;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 25px;
+}
+
+.register-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.register-container label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #49373e;
+    margin-top: 7px;
+}
+
+.register-container input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #e3d9dc;
+    border-radius: 9px;
+    background: #fcfbfb;
+    font-size: 14px;
+    color: #30252a;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.register-container input:focus {
+    border-color: #701d32;
+    box-shadow: 0 0 0 3px rgba(112, 29, 50, 0.10);
+    background: #ffffff;
+}
+
+.register-container button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 9px;
+    background: #701d32;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.register-container button:hover {
+    background: #541426;
+    transform: translateY(-1px);
+}
+
+.register-container a {
+    color: #701d32;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-container a:hover {
+    text-decoration: underline;
+}
+
+.register-container .error-message,
+.register-container .success-message {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.register-container .error-message {
+    color: #9c2637;
+    background: #fff0f0;
+    border: 1px solid #f3cccc;
+}
+
+.register-container .success-message {
+    color: #246b43;
+    background: #eef9f1;
+    border: 1px solid #ccebd5;
+}
+
+@media (max-width: 520px) {
+    .register-container {
+        padding: 32px 23px;
+    }
+
+    .register-container h1 {
+        font-size: 24px;
+    }
+}
