@@ -18,6 +18,27 @@ if (empty($_SESSION["csrf_token"])) {
     $_SESSION["csrf_token"] = bin2hex(random_bytes(32));
 }
 
+// Escape output to prevent XSS.
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
+}
+
+// Assign CSS classes according to booking status.
+function statusClass($status) {
+    switch ($status) {
+        case "Approved":
+            return "approved";
+        case "Pending":
+            return "pending";
+        case "Rejected":
+            return "rejected";
+        case "Cancelled":
+            return "cancelled";
+        default:
+            return "unknown";
+    }
+}
+
 // Handle booking cancellation.
 if (
     $_SERVER["REQUEST_METHOD"] === "POST" &&
@@ -71,27 +92,6 @@ $stmt = $pdo->prepare("
 
 $stmt->execute([$user_id]);
 $bookings = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-// Escape output to prevent XSS.
-function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, "UTF-8");
-}
-
-// Assign CSS classes according to booking status.
-function statusClass($status) {
-    switch ($status) {
-        case "Approved":
-            return "approved";
-        case "Pending":
-            return "pending";
-        case "Rejected":
-            return "rejected";
-        case "Cancelled":
-            return "cancelled";
-        default:
-            return "unknown";
-    }
-}
 ?>
 
 <!DOCTYPE html>
@@ -100,6 +100,8 @@ function statusClass($status) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#142c4c">
 
     <title>My Bookings | Smart Campus Navigator</title>
 
@@ -110,99 +112,197 @@ function statusClass($status) {
             box-sizing: border-box;
         }
 
+        :root {
+            --navy: #142c4c;
+            --navy-dark: #0c1e36;
+            --blue: #245b8b;
+            --blue-main: #176fb5;
+            --blue-light: #e9f4fc;
+            --cyan: #42c6e8;
+            --cyan-light: #e5f8fc;
+            --background: #f3f6fb;
+            --white: #ffffff;
+            --text: #263449;
+            --muted: #8491a4;
+            --border: #e1e8f0;
+        }
+
         body {
             font-family: "Segoe UI", Arial, sans-serif;
-            background: #f3f6fb;
-            color: #263449;
+            background: var(--background);
+            color: var(--text);
             min-height: 100vh;
         }
 
+        /* NAVIGATION */
+
         .navbar {
-            background: #142c4c;
-            padding: 19px 7%;
+            background: var(--navy);
+            padding: 18px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 20px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 12px rgba(20, 44, 76, 0.12);
         }
 
         .brand {
             color: white;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
         .brand span {
-            color: #42c6e8;
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
         }
 
         .nav-link {
-            color: white;
+            color: #ffffff;
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
+            transition: 0.2s;
         }
 
-        .nav-link:hover {
-            color: #42c6e8;
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--cyan);
         }
+
+        /* MAIN CONTAINER */
 
         .container {
-            max-width: 1100px;
+            max-width: 1150px;
             margin: auto;
-            padding: 45px 22px;
+            padding: 40px 22px;
         }
 
+        /* PAGE HEADER */
+
         .page-header {
-            background: linear-gradient(120deg, #142c4c, #24527d);
-            padding: 35px;
-            border-radius: 15px;
+            background: linear-gradient(
+                120deg,
+                var(--navy),
+                var(--blue)
+            );
+            padding: 38px;
+            border-radius: 17px;
             color: white;
             margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 9px 24px rgba(20, 44, 76, 0.12);
+        }
+
+        .page-header::after {
+            content: "▤";
+            position: absolute;
+            right: 45px;
+            top: 0;
+            font-size: 125px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.07);
+        }
+
+        .header-label {
+            color: var(--cyan);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
         }
 
         .page-header h1 {
-            font-size: 28px;
-            margin-bottom: 10px;
+            font-size: 30px;
+            margin-bottom: 11px;
+            position: relative;
+            z-index: 1;
         }
 
         .page-header p {
             color: #d1e2f3;
             font-size: 14px;
-            line-height: 1.6;
+            line-height: 1.7;
+            max-width: 600px;
+            position: relative;
+            z-index: 1;
         }
 
         .booking-count {
-            display: inline-block;
-            margin-top: 17px;
-            padding: 8px 14px;
-            background: rgba(255,255,255,0.13);
-            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 20px;
+            padding: 9px 16px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.17);
+            border-radius: 25px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
         }
 
+        /* NOTIFICATIONS */
+
         .alert {
-            padding: 15px 18px;
-            border-radius: 9px;
-            margin-bottom: 22px;
+            padding: 16px 19px;
+            border-radius: 10px;
+            margin-bottom: 23px;
             font-size: 13px;
             font-weight: 600;
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .alert-success {
-            background: #e3f7ed;
-            color: #188653;
+            background: #e5f7ed;
+            color: #187b4b;
             border: 1px solid #b9e8ce;
         }
 
         .alert-error {
-            background: #fff0ed;
-            color: #c94f43;
-            border: 1px solid #f3c8c2;
+            background: var(--blue-light);
+            color: var(--navy);
+            border: 1px solid #b9d9ef;
         }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            margin-bottom: 23px;
+        }
+
+        .small-heading {
+            color: var(--blue-main);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading h2 {
+            color: var(--navy);
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* BOOKING LIST */
 
         .booking-list {
             display: grid;
@@ -211,41 +311,47 @@ function statusClass($status) {
         }
 
         .booking-card {
-            background: white;
-            border: 1px solid #e5eaf1;
-            border-radius: 13px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 5px 18px rgba(20,40,70,0.04);
-            transition: 0.2s;
+            box-shadow: 0 5px 18px rgba(20, 40, 70, 0.04);
+            transition: 0.25s;
         }
 
         .booking-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 9px 22px rgba(20,40,70,0.08);
+            transform: translateY(-4px);
+            box-shadow: 0 11px 26px rgba(20, 40, 70, 0.09);
+            border-color: #b9d9ef;
         }
+
+        /* CARD TOP */
 
         .card-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
             padding-bottom: 18px;
             border-bottom: 1px solid #edf0f5;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
 
         .facility-name {
-            font-size: 19px;
-            color: #172f50;
-            font-weight: 700;
+            font-size: 18px;
+            color: var(--navy);
+            font-weight: 750;
+            line-height: 1.4;
         }
 
         .booking-id {
-            color: #8491a4;
+            color: var(--muted);
             font-size: 11px;
-            margin-top: 6px;
+            margin-top: 7px;
         }
+
+        /* STATUS BADGES */
 
         .status {
             display: inline-block;
@@ -253,6 +359,7 @@ function statusClass($status) {
             border-radius: 20px;
             font-size: 11px;
             font-weight: 800;
+            white-space: nowrap;
         }
 
         .approved {
@@ -262,12 +369,12 @@ function statusClass($status) {
 
         .pending {
             background: #fff2df;
-            color: #bd7922;
+            color: #a86b18;
         }
 
         .rejected {
-            background: #fff0ed;
-            color: #c94f43;
+            background: #edf2f8;
+            color: #52677f;
         }
 
         .cancelled,
@@ -276,10 +383,12 @@ function statusClass($status) {
             color: #657184;
         }
 
+        /* BOOKING DETAILS */
+
         .details {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 18px 12px;
+            gap: 20px 13px;
         }
 
         .detail-item {
@@ -289,45 +398,52 @@ function statusClass($status) {
         .detail-label {
             display: block;
             color: #8995a8;
-            font-size: 11px;
+            font-size: 10px;
             margin-bottom: 7px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            font-weight: 700;
+            letter-spacing: 0.7px;
+            font-weight: 800;
         }
 
         .detail-value {
             color: #293b55;
             font-size: 13px;
             font-weight: 600;
+            line-height: 1.6;
             overflow-wrap: anywhere;
         }
 
         .purpose {
             grid-column: 1 / -1;
-            padding: 13px;
-            background: #f5f8fc;
-            border-radius: 8px;
+            padding: 15px;
+            background: #f1f7fc;
+            border: 1px solid #e3edf6;
+            border-radius: 9px;
         }
+
+        /* BOOKING ACTIONS */
 
         .booking-actions {
             display: flex;
-            gap: 10px;
+            gap: 11px;
             flex-wrap: wrap;
-            margin-top: 22px;
-            padding-top: 18px;
+            margin-top: 23px;
+            padding-top: 19px;
             border-top: 1px solid #edf0f5;
         }
 
         .action-button {
-            display: inline-block;
-            padding: 11px 15px;
-            border-radius: 7px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border-radius: 8px;
             text-decoration: none;
             font-family: inherit;
             font-size: 12px;
-            font-weight: 700;
-            border: none;
+            font-weight: 750;
+            border: 1px solid transparent;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -335,61 +451,96 @@ function statusClass($status) {
         /* EDIT BUTTON */
 
         .edit-button {
-            background: #e5f2fc;
-            color: #176fb5;
+            background: var(--blue-main);
+            color: white;
+            border-color: var(--blue-main);
         }
 
         .edit-button:hover {
-            background: #d0e8fa;
+            background: var(--navy);
+            border-color: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(23, 111, 181, 0.17);
         }
 
         /* CANCEL BUTTON */
 
         .cancel-button {
-            background: #fff0ee;
-            color: #bd4439;
+            background: var(--cyan-light);
+            color: var(--navy);
+            border-color: #c8eaf3;
         }
 
         .cancel-button:hover {
-            background: #ffded9;
+            background: #cceff7;
+            border-color: var(--cyan);
+            transform: translateY(-2px);
         }
+
+        .booking-actions form {
+            margin: 0;
+        }
+
+        /* EMPTY STATE */
 
         .empty-state {
             background: white;
-            padding: 55px 25px;
+            padding: 60px 25px;
             text-align: center;
-            border-radius: 13px;
-            border: 1px solid #e5eaf1;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 5px 18px rgba(20, 40, 70, 0.04);
+        }
+
+        .empty-icon {
+            width: 75px;
+            height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: var(--blue-light);
+            color: var(--blue-main);
+            font-size: 34px;
         }
 
         .empty-state h2 {
-            color: #172f50;
-            font-size: 21px;
+            color: var(--navy);
+            font-size: 22px;
             margin-bottom: 10px;
         }
 
         .empty-state p {
-            color: #8491a4;
+            color: var(--muted);
             font-size: 13px;
-            margin-bottom: 22px;
-            line-height: 1.7;
+            margin: 0 auto 24px;
+            line-height: 1.8;
+            max-width: 440px;
         }
 
+        /* PRIMARY BUTTON */
+
         .button {
-            display: inline-block;
-            padding: 12px 20px;
-            background: #1e4775;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            padding: 13px 21px;
+            background: var(--blue-main);
             color: white;
             text-decoration: none;
             border-radius: 8px;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 750;
             transition: 0.2s;
         }
 
         .button:hover {
-            background: #153454;
+            background: var(--navy);
+            transform: translateY(-2px);
         }
+
+        /* FOOTER LINKS */
 
         .footer-links {
             display: flex;
@@ -398,18 +549,24 @@ function statusClass($status) {
             flex-wrap: wrap;
             gap: 15px;
             margin-top: 32px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
         }
 
         .back-link {
-            color: #1e629c;
+            color: var(--blue-main);
             text-decoration: none;
             font-size: 13px;
             font-weight: 700;
+            transition: 0.2s;
         }
 
         .back-link:hover {
+            color: var(--navy);
             text-decoration: underline;
         }
+
+        /* FOOTER */
 
         footer {
             text-align: center;
@@ -418,29 +575,61 @@ function statusClass($status) {
             font-size: 12px;
         }
 
-        @media(max-width: 750px) {
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 850px) {
             .booking-list {
                 grid-template-columns: 1fr;
             }
 
-            .page-header {
-                padding: 27px 22px;
-            }
-
-            .page-header h1 {
-                font-size: 23px;
+            .container {
+                max-width: 750px;
             }
         }
 
-        @media(max-width: 450px) {
+        @media(max-width: 600px) {
             .navbar {
+                justify-content: center;
                 padding: 17px 20px;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: center;
+                gap: 17px;
+            }
+
+            .nav-link {
+                font-size: 12px;
             }
 
             .brand {
                 font-size: 16px;
             }
 
+            .page-header {
+                padding: 28px 22px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .page-header::after {
+                right: 10px;
+                font-size: 90px;
+            }
+
+            .container {
+                padding: 27px 15px;
+            }
+
+            .booking-card {
+                padding: 21px;
+            }
+        }
+
+        @media(max-width: 450px) {
             .details {
                 grid-template-columns: 1fr;
             }
@@ -449,14 +638,30 @@ function statusClass($status) {
                 grid-column: auto;
             }
 
-            .container {
-                padding: 25px 14px;
+            .booking-actions {
+                flex-direction: column;
+            }
+
+            .booking-actions form {
+                width: 100%;
+            }
+
+            .action-button {
+                width: 100%;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
+
     </style>
 </head>
 
 <body>
+
+<!-- NAVIGATION -->
 
 <nav class="navbar">
 
@@ -464,25 +669,43 @@ function statusClass($status) {
         SMART <span>CAMPUS NAVIGATOR</span>
     </div>
 
-    <a href="index.html" class="nav-link">
-        Homepage
-    </a>
+    <div class="nav-links">
+
+        <a href="index.html" class="nav-link">
+            Homepage
+        </a>
+
+        <a href="book_facility.php" class="nav-link">
+            Book a Facility
+        </a>
+
+        <a href="my_bookings.php" class="nav-link active">
+            My Bookings
+        </a>
+
+    </div>
 
 </nav>
 
 <main class="container">
 
+    <!-- PAGE HEADER -->
+
     <section class="page-header">
+
+        <div class="header-label">
+            STUDENT DASHBOARD
+        </div>
 
         <h1>My Facility Bookings</h1>
 
         <p>
-            Track your facility booking requests and check
-            their latest approval status.
+            Manage your facility reservations, track booking requests
+            and check the latest approval status of your bookings.
         </p>
 
         <span class="booking-count">
-            Total Bookings: <?= count($bookings) ?>
+            ▣ Total Bookings: <?= count($bookings) ?>
         </span>
 
     </section>
@@ -490,185 +713,220 @@ function statusClass($status) {
     <!-- NOTIFICATIONS -->
 
     <?php if ($message): ?>
+
         <div class="alert alert-success" role="status">
             ✓ <?= e($message) ?>
         </div>
+
     <?php endif; ?>
 
     <?php if ($error): ?>
+
         <div class="alert alert-error" role="alert">
             ⚠ <?= e($error) ?>
         </div>
+
     <?php endif; ?>
 
     <!-- BOOKING LIST -->
 
-    <?php if (empty($bookings)): ?>
+    <section>
 
-        <section class="empty-state">
+        <div class="section-heading">
 
-            <h2>No Bookings Yet</h2>
+            <div class="small-heading">
+                YOUR RESERVATIONS
+            </div>
+
+            <h2>Booking History</h2>
 
             <p>
-                You have not submitted any facility booking
-                requests. Explore the available campus facilities
-                and make your first booking.
+                View your booking details and manage pending requests.
             </p>
 
-            <a href="book_facility.php" class="button">
-                Book a Facility
-            </a>
+        </div>
 
-        </section>
+        <?php if (empty($bookings)): ?>
 
-    <?php else: ?>
+            <section class="empty-state">
 
-        <section class="booking-list">
+                <div class="empty-icon">
+                    ▤
+                </div>
 
-            <?php foreach ($bookings as $booking): ?>
+                <h2>No Bookings Yet</h2>
 
-                <article class="booking-card">
+                <p>
+                    You have not submitted any facility booking requests.
+                    Explore the available campus facilities and make
+                    your first booking.
+                </p>
 
-                    <div class="card-top">
+                <a href="book_facility.php" class="button">
+                    + Book a Facility
+                </a>
 
-                        <div>
+            </section>
 
-                            <h2 class="facility-name">
-                                <?= e($booking["facility_name"]) ?>
-                            </h2>
+        <?php else: ?>
 
-                            <p class="booking-id">
-                                Booking ID: #<?= e($booking["booking_id"]) ?>
-                            </p>
+            <div class="booking-list">
 
-                        </div>
+                <?php foreach ($bookings as $booking): ?>
 
-                        <span class="status <?= e(statusClass($booking["booking_status"])) ?>">
-                            <?= e($booking["booking_status"]) ?>
-                        </span>
+                    <article class="booking-card">
 
-                    </div>
+                        <!-- CARD TOP -->
 
-                    <div class="details">
+                        <div class="card-top">
 
-                        <div class="detail-item">
+                            <div>
 
-                            <span class="detail-label">
-                                Booking Date
-                            </span>
+                                <h2 class="facility-name">
+                                    <?= e($booking["facility_name"]) ?>
+                                </h2>
 
-                            <span class="detail-value">
-                                <?= e(date("d M Y", strtotime($booking["booking_date"]))) ?>
-                            </span>
+                                <p class="booking-id">
+                                    Booking ID: #<?= (int)$booking["booking_id"] ?>
+                                </p>
 
-                        </div>
+                            </div>
 
-                        <div class="detail-item">
-
-                            <span class="detail-label">
-                                Start Time
-                            </span>
-
-                            <span class="detail-value">
-                                <?= e(date("h:i A", strtotime($booking["start_time"]))) ?>
+                            <span class="status <?= e(statusClass($booking["booking_status"])) ?>">
+                                <?= e($booking["booking_status"]) ?>
                             </span>
 
                         </div>
 
-                        <div class="detail-item">
+                        <!-- BOOKING DETAILS -->
 
-                            <span class="detail-label">
-                                End Time
-                            </span>
+                        <div class="details">
 
-                            <span class="detail-value">
-                                <?= e(date("h:i A", strtotime($booking["end_time"]))) ?>
-                            </span>
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Booking Date
+                                </span>
+
+                                <span class="detail-value">
+                                    <?= e(date("d M Y", strtotime($booking["booking_date"]))) ?>
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Start Time
+                                </span>
+
+                                <span class="detail-value">
+                                    <?= e(date("h:i A", strtotime($booking["start_time"]))) ?>
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    End Time
+                                </span>
+
+                                <span class="detail-value">
+                                    <?= e(date("h:i A", strtotime($booking["end_time"]))) ?>
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item">
+
+                                <span class="detail-label">
+                                    Submitted On
+                                </span>
+
+                                <span class="detail-value">
+                                    <?= e(date("d M Y", strtotime($booking["created_at"]))) ?>
+                                </span>
+
+                            </div>
+
+                            <div class="detail-item purpose">
+
+                                <span class="detail-label">
+                                    Booking Purpose
+                                </span>
+
+                                <span class="detail-value">
+                                    <?= e($booking["purpose"]) ?>
+                                </span>
+
+                            </div>
 
                         </div>
 
-                        <div class="detail-item">
+                        <!-- ACTIONS FOR PENDING BOOKINGS ONLY -->
 
-                            <span class="detail-label">
-                                Submitted On
-                            </span>
+                        <?php if ($booking["booking_status"] === "Pending"): ?>
 
-                            <span class="detail-value">
-                                <?= e(date("d M Y", strtotime($booking["created_at"]))) ?>
-                            </span>
+                            <div class="booking-actions">
 
-                        </div>
+                                <!-- EDIT BOOKING -->
 
-                        <div class="detail-item purpose">
+                                <a
+                                    href="edit_booking.php?id=<?= (int)$booking["booking_id"] ?>"
+                                    class="action-button edit-button"
+                                >
+                                    ✎ Edit Booking
+                                </a>
 
-                            <span class="detail-label">
-                                Booking Purpose
-                            </span>
+                                <!-- CANCEL BOOKING -->
 
-                            <span class="detail-value">
-                                <?= e($booking["purpose"]) ?>
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <!-- ACTIONS FOR PENDING BOOKINGS ONLY -->
-
-                    <?php if ($booking["booking_status"] === "Pending"): ?>
-
-                        <div class="booking-actions">
-
-                            <!-- EDIT BOOKING -->
-
-                            <a
-                                href="edit_booking.php?id=<?= (int)$booking["booking_id"] ?>"
-                                class="action-button edit-button"
-                            >
-                                ✎ Edit Booking
-                            </a>
-
-                            <!-- CANCEL BOOKING -->
-
-                            <form
-                                method="POST"
-                                onsubmit="return confirm('Are you sure you want to cancel this booking?');"
-                            >
-
-                                <input type="hidden" name="action" value="cancel">
-
-                                <input
-                                    type="hidden"
-                                    name="booking_id"
-                                    value="<?= (int)$booking["booking_id"] ?>"
+                                <form
+                                    method="POST"
+                                    action="my_bookings.php"
+                                    onsubmit="return confirm('Are you sure you want to cancel this booking?');"
                                 >
 
-                                <input
-                                    type="hidden"
-                                    name="csrf_token"
-                                    value="<?= e($_SESSION["csrf_token"]) ?>"
-                                >
+                                    <input
+                                        type="hidden"
+                                        name="action"
+                                        value="cancel"
+                                    >
 
-                                <button
-                                    type="submit"
-                                    class="action-button cancel-button"
-                                >
-                                    ✕ Cancel Booking
-                                </button>
+                                    <input
+                                        type="hidden"
+                                        name="booking_id"
+                                        value="<?= (int)$booking["booking_id"] ?>"
+                                    >
 
-                            </form>
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="<?= e($_SESSION["csrf_token"]) ?>"
+                                    >
 
-                        </div>
+                                    <button
+                                        type="submit"
+                                        class="action-button cancel-button"
+                                    >
+                                        ✕ Cancel Booking
+                                    </button>
 
-                    <?php endif; ?>
+                                </form>
 
-                </article>
+                            </div>
 
-            <?php endforeach; ?>
+                        <?php endif; ?>
 
-        </section>
+                    </article>
 
-    <?php endif; ?>
+                <?php endforeach; ?>
+
+            </div>
+
+        <?php endif; ?>
+
+    </section>
 
     <!-- FOOTER LINKS -->
 
