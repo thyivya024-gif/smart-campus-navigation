@@ -196,11 +196,11 @@ if (
             SMART <span>CAMPUS NAVIGATOR</span>
         </div>
 
-        <a href="index.html" class="nav-link">
+        <!-- Corrected homepage link -->
+        <a href="index.php" class="nav-link">
             Homepage
         </a>
     </nav>
-
 
     <main class="container">
 
@@ -216,7 +216,6 @@ if (
             </p>
 
         </section>
-
 
         <section class="booking-options">
 
@@ -238,7 +237,6 @@ if (
                 </span>
 
             </a>
-
 
             <!-- MY BOOKINGS -->
 
@@ -262,10 +260,10 @@ if (
 
         </section>
 
-
         <div class="footer-links">
 
-            <a href="index.html" class="back-link">
+            <!-- Corrected homepage link -->
+            <a href="index.php" class="back-link">
                 ← Return to Homepage
             </a>
 
@@ -276,7 +274,6 @@ if (
         </div>
 
     </main>
-
 
     <footer>
         &copy; <?= date("Y") ?> Smart Campus Navigator.

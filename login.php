@@ -9,7 +9,7 @@ if (isset($_SESSION["user_id"])) {
     if (($_SESSION["role"] ?? "") === "admin") {
         header("Location: admin/dashboard.php");
     } else {
-        header("Location: index.html");
+        header("Location: index.php");
     }
     exit;
 }
@@ -38,9 +38,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $password = $_POST["password"] ?? "";
     $submittedToken = $_POST["csrf_token"] ?? "";
 
-    if (
-        !hash_equals($_SESSION["login_csrf"], $submittedToken)
-    ) {
+    if (!hash_equals($_SESSION["login_csrf"], $submittedToken)) {
         $error = "Invalid form submission. Please refresh and try again.";
 
     } elseif ($portal === "") {
@@ -109,7 +107,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     exit;
                 }
 
-                header("Location: index.html");
+                // Redirect students to the correct homepage.
+                header("Location: index.php");
                 exit;
             }
 
@@ -618,7 +617,7 @@ $isAdmin = ($portal === "admin");
     <?php endif; ?>
 
     <div class="bottom-link">
-        <a href="index.html">← Return to Campus Homepage</a>
+        <a href="index.php">← Return to Campus Homepage</a>
     </div>
 
 </div>

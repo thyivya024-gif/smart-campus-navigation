@@ -1,6 +1,8 @@
 
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 require_once __DIR__ . "/config/db.php";
 
@@ -50,8 +52,10 @@ if ($user['role'] === 'admin') {
     echo '
         <div class="account-nav">
             <span class="account-greeting">Hello, ' . $safeName . '</span>
-            <a href="profile.php" class="account-link">My Profile</a>
-            <a href="logout.php" class="account-link account-logout">Logout</a>
+          <a href="profile.php" class="account-link">My Profile</a>
+<a href="report_issue.php" class="account-link">Report an Issue</a>
+<a href="my_issues.php" class="account-link">My Issue Reports</a>
+<a href="logout.php" class="account-link account-logout">Logout</a> 
         </div>
     ';
 }

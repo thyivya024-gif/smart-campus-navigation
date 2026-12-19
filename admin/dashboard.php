@@ -567,6 +567,7 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
         <div class="menu-title">MAIN MENU</div>
 
         <nav class="menu">
+
             <a href="dashboard.php" class="active">
                 <span class="menu-icon">▦</span>
                 Dashboard
@@ -587,13 +588,26 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
                 Admin Profile
             </a>
 
+            <a href="manage_issues.php">
+                <span class="menu-icon">⚠</span>
+                Manage Campus Issues
+            </a>
+
+            <!-- KAUSALYA: FACILITY BOOKING MANAGEMENT -->
+            <a href="manage_bookings.php">
+                <span class="menu-icon">▣</span>
+                Manage Facility Bookings
+            </a>
+
             <a href="change_password.php">
                 <span class="menu-icon">♧</span>
                 Security Settings
             </a>
+
         </nav>
 
         <div class="sidebar-bottom">
+
             <div class="menu-title">ACCOUNT</div>
 
             <nav class="menu">
@@ -613,6 +627,7 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
                     <small>Administrator</small>
                 </div>
             </div>
+
         </div>
 
     </aside>
@@ -716,6 +731,7 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
                 </div>
 
                 <div class="table-wrapper">
+
                     <table>
                         <thead>
                             <tr>
@@ -728,17 +744,23 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
                         </thead>
 
                         <tbody>
+
                             <?php if (count($recentStudents) > 0): ?>
 
                                 <?php foreach ($recentStudents as $student): ?>
+
                                     <tr>
                                         <td>
                                             <strong><?= e($student["full_name"]) ?></strong>
                                         </td>
 
-                                        <td><?= e($student["student_id"]) ?></td>
+                                        <td>
+                                            <?= e($student["student_id"]) ?>
+                                        </td>
 
-                                        <td><?= e($student["email"]) ?></td>
+                                        <td>
+                                            <?= e($student["email"]) ?>
+                                        </td>
 
                                         <td>
                                             <span class="status <?= e($student["account_status"]) ?>">
@@ -750,6 +772,7 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
                                             <?= e(date("d M Y", strtotime($student["created_at"]))) ?>
                                         </td>
                                     </tr>
+
                                 <?php endforeach; ?>
 
                             <?php else: ?>
@@ -761,8 +784,10 @@ $adminInitial = strtoupper(substr($admin["full_name"], 0, 1));
                                 </tr>
 
                             <?php endif; ?>
+
                         </tbody>
                     </table>
+
                 </div>
 
             </section>

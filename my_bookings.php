@@ -671,7 +671,8 @@ $bookings = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <div class="nav-links">
 
-        <a href="index.html" class="nav-link">
+        <!-- Corrected homepage link -->
+        <a href="index.php" class="nav-link">
             Homepage
         </a>
 
@@ -936,7 +937,8 @@ $bookings = $stmt->fetchAll(PDO::FETCH_ASSOC);
             ← Back to Facility Booking
         </a>
 
-        <a href="index.html" class="back-link">
+        <!-- Corrected homepage link -->
+        <a href="index.php" class="back-link">
             Return to Homepage →
         </a>
 

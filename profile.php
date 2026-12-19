@@ -381,7 +381,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
         <p>
-            <a href="index.html">← Back to Homepage</a>
+            <a href="index.php">← Back to Homepage</a>
         </p>
 
     </main>
